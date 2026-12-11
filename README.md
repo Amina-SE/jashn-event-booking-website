@@ -206,5 +206,4 @@ Software Engineering Student
 ---
 
 _Designed and developed to simplify event planning and venue booking for Pakistani celebrations._
-
 _Project uploaded to GitHub as part of Git and GitHub practical training_
