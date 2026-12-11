@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Jashn: book venues and plan Pakistani weddings, mehndi, birthdays and more."
+    />
+    <title>My events | Jashn</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 38'%3E%3Cpath d='M3 37V15C3 9 9 6 17 2C25 6 31 9 31 15V37Z' fill='%237A1533'/%3E%3Ccircle cx='17' cy='22' r='4' fill='%23C59A43'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/base.css?v=5" />
+    <link rel="stylesheet" href="assets/css/components.css?v=5" />
+    <link rel="stylesheet" href="assets/css/pages.css?v=9" />
+  </head>
+
+  <body class="">
+    <header class="site-nav no-print">
+      <nav class="navbar navbar-expand-lg">
+        <div class="container">
+          <a class="brand" href="index.html" aria-label="Jashn home"
+            ><svg class="brand-mark" viewBox="0 0 34 38" aria-hidden="true">
+              <path
+                d="M3 37V15C3 9 9 6 17 2C25 6 31 9 31 15V37"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+              />
+              <path
+                d="M8 37V17C8 13 12 11 17 8C22 11 26 13 26 17V37"
+                fill="none"
+                stroke="#C59A43"
+                stroke-width="1.6"
+              />
+              <circle cx="17" cy="22" r="3" fill="#C59A43" />
+              <path
+                d="M1 37H33"
+                stroke="currentColor"
+                stroke-width="2.2"
+              /></svg
+            ><span class="brand-word">Jashn</span></a
+          >
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNav"
+            aria-controls="mainNav"
+            aria-expanded="false"
+            aria-label="Open menu"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html" data-nav="home">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="venues.html" data-nav="venues"
+                  >Venues</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="index.html#events" data-nav="events"
+                  >Celebrations</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="index.html#gallery" data-nav="gallery"
+                  >Gallery</a
+                >
+              </li>
+              <li class="nav-item" data-auth="in" hidden>
+                <a class="nav-link active" href="dashboard.html">My events</a>
+              </li>
+              <li class="nav-item dropdown ms-lg-2" data-auth="in" hidden>
+                <a
+                  class="user-pill dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  <span class="avatar" data-user-initial>A</span
+                  ><span data-user-name>You</span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li>
+                    <a class="dropdown-item" href="dashboard.html">My events</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="profile.html"
+                      >Profile and card</a
+                    >
+                  </li>
+                  <li>
+                    <hr class="dropdown-divider" />
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="#" data-logout>Log out</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item ms-lg-2" data-auth="out">
+                <a class="nav-link" href="login.html">Log in</a>
+              </li>
+              <li class="nav-item ms-lg-1" data-auth="out">
+                <a class="btn btn-gold btn-sm" href="register.html"
+                  >Create account</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="page-top dash-page">
+      <section class="section pt-2">
+        <div class="container">
+          <div class="mb-3" data-empty-head hidden>
+            <span class="script fs-2"
+              >Salaam, <span data-user-name>you</span></span
+            >
+            <h1 class="mb-0" style="font-size: clamp(2rem, 4vw, 2.7rem)">
+              My events
+            </h1>
+          </div>
+
+          <!-- Events exist, but none is coming up -->
+          <div data-no-upcoming hidden>
+            <div class="empty mb-4">
+              <span class="script">All caught up</span>
+              <h2 class="h3">No upcoming events</h2>
+              <p class="muted">
+                Your past events are saved below. Ready for the next
+                celebration?
+              </p>
+              <a class="btn btn-maroon" href="venues.html">Plan a new event</a>
+            </div>
+            <h2 class="h4 mb-3">Your past events</h2>
+            <div class="history-grid" data-history-list></div>
+          </div>
+
+          <div class="empty" data-no-events hidden>
+            <span class="script">Nothing yet</span>
+            <h2 class="h3">No events planned</h2>
+            <p class="muted">
+              Find a venue and pick a free date to start planning.
+            </p>
+            <a class="btn btn-maroon" href="venues.html">Find a venue</a>
+          </div>
+
+          <div class="dash" data-dash hidden>
+            <!-- Left: the event itself, sticky -->
+            <aside class="dash-side">
+              <div class="dash-hero">
+                <img data-e-img src="" alt="" />
+                <div class="hero-top">
+                  <span data-e-status></span>
+                  <div class="hero-switch" data-switch hidden>
+                    <button
+                      type="button"
+                      data-switch-prev
+                      aria-label="Previous event"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M15 5l-7 7 7 7" />
+                      </svg>
+                    </button>
+                    <span data-switch-label>1 of 2</span>
+                    <button
+                      type="button"
+                      data-switch-next
+                      aria-label="Next event"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M9 5l7 7-7 7" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="inner">
+                  <small class="hero-id" data-e-id></small>
+                  <h2 data-e-title></h2>
+                  <p class="hero-what" data-e-what></p>
+                  <p class="hero-when" data-e-where></p>
+                  <div class="countdown" data-countdown>
+                    <div><strong data-cd="d">0</strong><span>Days</span></div>
+                    <div><strong data-cd="h">0</strong><span>Hours</span></div>
+                    <div>
+                      <strong data-cd="m">0</strong><span>Minutes</span>
+                    </div>
+                    <div>
+                      <strong data-cd="s">0</strong><span>Seconds</span>
+                    </div>
+                  </div>
+                  <div class="hero-actions" data-e-actions></div>
+                </div>
+              </div>
+            </aside>
+
+            <div class="dash-main">
+              <div
+                class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3 dash-head"
+              >
+                <div>
+                  <span class="script fs-1"
+                    >Salaam, <span data-user-name>you</span></span
+                  >
+                  <h1
+                    class="mb-0"
+                    style="font-size: clamp(2.4rem, 4vw, 3.3rem)"
+                  >
+                    My events
+                  </h1>
+                  <a
+                    class="back-link"
+                    href="dashboard.html"
+                    data-back-upcoming
+                    hidden
+                    >&larr; Back to upcoming events</a
+                  >
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <button
+                    class="bell-btn"
+                    type="button"
+                    data-bell
+                    hidden
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#eventsDrawer"
+                    aria-controls="eventsDrawer"
+                    aria-label="All my events"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 3a6 6 0 0 0-6 6v3.2c0 .6-.2 1.2-.6 1.7L4 15.6c-.5.7 0 1.4.8 1.4h14.4c.8 0 1.3-.7.8-1.4l-1.4-1.7a2.7 2.7 0 0 1-.6-1.7V9a6 6 0 0 0-6-6zm-2.2 15.2a2.3 2.3 0 0 0 4.4 0z"
+                      />
+                    </svg>
+                    <span class="bell-badge" data-bell-count>0</span>
+                  </button>
+                  <a class="btn btn-maroon" href="venues.html"
+                    >Plan a new event</a
+                  >
+                </div>
+              </div>
+
+              <div data-pay-alert></div>
+
+              <div data-event>
+                <!-- booking is cancelled or expired -->
+                <div class="panel closed-view mb-4" data-closed-view hidden>
+                  <div class="d-flex flex-wrap gap-4 align-items-start">
+                    <div class="closed-seal" aria-hidden="true">✕</div>
+                    <div class="flex-grow-1">
+                      <h3 class="h3 mb-1" data-closed-title>
+                        This booking was cancelled
+                      </h3>
+                      <p class="muted mb-3" data-closed-text></p>
+                      <div class="d-flex flex-wrap gap-2">
+                        <a
+                          class="btn btn-maroon"
+                          data-book-again
+                          href="venues.html"
+                          >Book this venue again</a
+                        >
+                        <button
+                          class="btn btn-line"
+                          type="button"
+                          data-remove-booking
+                        >
+                          Remove from my events
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <h4 class="h5 mt-4 mb-3">What happened</h4>
+                  <ol class="timeline" data-closed-history></ol>
+                </div>
+
+                <div data-planning>
+                  <ul class="nav tabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                      <button
+                        class="nav-link active"
+                        data-bs-toggle="tab"
+                        data-bs-target="#tab-overview"
+                        type="button"
+                        role="tab"
+                      >
+                        Overview
+                      </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button
+                        class="nav-link"
+                        data-bs-toggle="tab"
+                        data-bs-target="#tab-checklist"
+                        type="button"
+                        role="tab"
+                      >
+                        Checklist
+                      </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button
+                        class="nav-link"
+                        data-bs-toggle="tab"
+                        data-bs-target="#tab-guests"
+                        type="button"
+                        role="tab"
+                      >
+                        Guests
+                      </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button
+                        class="nav-link"
+                        data-bs-toggle="tab"
+                        data-bs-target="#tab-history"
+                        type="button"
+                        role="tab"
+                      >
+                        History
+                      </button>
+                    </li>
+                  </ul>
+
+                  <div class="tab-content">
+                    <!-- Overview -->
+                    <div
+                      class="tab-pane fade show active"
+                      id="tab-overview"
+                      role="tabpanel"
+                    >
+                      <div class="row g-4">
+                        <!-- Everything that was booked. -->
+                        <div class="col-12">
+                          <div class="panel">
+                            <div
+                              class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-3"
+                            >
+                              <h3 class="h4 mb-0">Your booking</h3>
+                              <div class="d-flex gap-2" data-edit-buttons>
+                                <button
+                                  class="btn btn-line btn-sm"
+                                  type="button"
+                                  data-bs-toggle="modal"
+                                  data-bs-target="#rescheduleModal"
+                                >
+                                  Change date
+                                </button>
+                                <button
+                                  class="btn btn-line btn-sm"
+                                  type="button"
+                                  data-bs-toggle="modal"
+                                  data-bs-target="#editModal"
+                                >
+                                  Edit details
+                                </button>
+                              </div>
+                            </div>
+                            <div class="details-grid" data-details></div>
+                            <p class="small muted mb-0 mt-3" data-edit-note></p>
+                          </div>
+                        </div>
+                        <div class="col-md-7">
+                          <div class="panel h-100">
+                            <div class="d-flex justify-content-between mb-3">
+                              <h3 class="h4 mb-0">Who's coming</h3>
+                              <button
+                                class="btn-link-plain"
+                                type="button"
+                                data-goto="#tab-guests"
+                              >
+                                Manage guests
+                              </button>
+                            </div>
+                            <div class="rsvp-stats" data-rsvp></div>
+                            <p class="small muted mt-3 mb-0" data-rsvp-note></p>
+                          </div>
+                        </div>
+                        <div class="col-md-5">
+                          <div class="panel h-100">
+                            <h3 class="h4">Payment</h3>
+                            <dl class="lines mb-0" data-payment></dl>
+                          </div>
+                        </div>
+                        <div class="col-12">
+                          <div
+                            class="panel d-flex flex-wrap align-items-center gap-4"
+                          >
+                            <div class="ring-wrap">
+                              <svg class="progress-ring" viewBox="0 0 86 86">
+                                <circle class="track" cx="43" cy="43" r="36" />
+                                <circle
+                                  class="bar"
+                                  cx="43"
+                                  cy="43"
+                                  r="36"
+                                  data-ring
+                                /></svg
+                              ><span data-ring-text>0%</span>
+                            </div>
+                            <div class="flex-grow-1">
+                              <h3 class="h4 mb-1">Checklist</h3>
+                              <p class="muted mb-2" data-ring-note></p>
+                              <ul class="task-list" data-next-tasks></ul>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Checklist -->
+                    <div
+                      class="tab-pane fade"
+                      id="tab-checklist"
+                      role="tabpanel"
+                    >
+                      <div class="row g-4">
+                        <div class="col-lg-8" data-checklist></div>
+                        <div class="col-lg-4">
+                          <form class="panel summary" data-add-task novalidate>
+                            <h3 class="h4">Add a task</h3>
+                            <label class="form-label" for="taskTitle"
+                              >Task</label
+                            >
+                            <input
+                              class="form-control"
+                              id="taskTitle"
+                              required
+                              minlength="3"
+                              maxlength="120"
+                              placeholder="Collect the bridal dupatta"
+                            />
+                            <div class="invalid-feedback">
+                              Write the task, at least 3 letters.
+                            </div>
+                            <label class="form-label mt-3" for="taskPhase"
+                              >When</label
+                            >
+                            <select class="form-select" id="taskPhase">
+                              <option value="two_months">
+                                Two months before
+                              </option>
+                              <option value="one_month">
+                                One month before
+                              </option>
+                              <option value="one_week" selected>
+                                The week before
+                              </option>
+                              <option value="on_the_day">On the day</option>
+                            </select>
+                            <button
+                              class="btn btn-maroon w-100 mt-3"
+                              type="submit"
+                            >
+                              Add task
+                            </button>
+                          </form>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Guests -->
+                    <div class="tab-pane fade" id="tab-guests" role="tabpanel">
+                      <div class="row g-4">
+                        <div class="col-lg-8" data-guest-groups></div>
+                        <div class="col-lg-4">
+                          <form class="panel summary" data-add-guest novalidate>
+                            <h3 class="h4">Add a guest</h3>
+                            <label class="form-label" for="gName">Name</label>
+                            <input
+                              class="form-control"
+                              id="gName"
+                              required
+                              minlength="2"
+                              maxlength="60"
+                              placeholder="Phupho Nasreen"
+                            />
+                            <div class="invalid-feedback">Enter a name.</div>
+                            <label class="form-label mt-3" for="gGroup"
+                              >Group</label
+                            >
+                            <input
+                              class="form-control"
+                              id="gGroup"
+                              list="groupList"
+                              required
+                              minlength="2"
+                              maxlength="30"
+                              value="Family"
+                            />
+                            <datalist id="groupList">
+                              <option value="Family"></option>
+                              <option value="Bride's side"></option>
+                              <option value="Groom's side"></option>
+                              <option value="College friends"></option>
+                              <option value="Office"></option>
+                              <option value="Neighbours"></option>
+                            </datalist>
+                            <label class="form-label mt-3" for="gSize"
+                              >People with this invite</label
+                            >
+                            <div class="stepper">
+                              <button
+                                type="button"
+                                data-size="-1"
+                                aria-label="Fewer"
+                              >
+                                −</button
+                              ><input
+                                id="gSize"
+                                type="number"
+                                min="1"
+                                max="20"
+                                value="1"
+                                required
+                              /><button
+                                type="button"
+                                data-size="1"
+                                aria-label="More"
+                              >
+                                +
+                              </button>
+                            </div>
+                            <div
+                              class="invalid-feedback d-block"
+                              data-guest-error
+                            ></div>
+                            <button
+                              class="btn btn-maroon w-100 mt-3"
+                              type="submit"
+                            >
+                              Add guest
+                            </button>
+                            <p class="small muted mt-2 mb-0">
+                              After adding a guest, copy their personal link or
+                              send it on WhatsApp. Their reply shows up here by
+                              itself.
+                            </p>
+                          </form>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- History -->
+                    <div class="tab-pane fade" id="tab-history" role="tabpanel">
+                      <div class="panel">
+                        <h3 class="h4 mb-4">
+                          Everything that happened with this booking
+                        </h3>
+                        <ol class="timeline" data-history></ol>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bell icon -->
+    <div
+      class="offcanvas offcanvas-end events-drawer"
+      tabindex="-1"
+      id="eventsDrawer"
+      aria-labelledby="eventsDrawerTitle"
+    >
+      <div class="offcanvas-header">
+        <div>
+          <span class="script fs-4">Your</span>
+          <h2 class="h3 mb-0" id="eventsDrawerTitle">Events</h2>
+        </div>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="offcanvas"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="offcanvas-body">
+        <div class="seg mb-3" role="group" aria-label="Show events">
+          <button
+            class="chip active"
+            type="button"
+            data-filter="upcoming"
+            data-label="Upcoming"
+          >
+            Upcoming
+          </button>
+          <button
+            class="chip"
+            type="button"
+            data-filter="past"
+            data-label="Past"
+          >
+            Past
+          </button>
+          <button
+            class="chip"
+            type="button"
+            data-filter="cancelled"
+            data-label="Cancelled"
+          >
+            Cancelled
+          </button>
+        </div>
+        <div data-event-list></div>
+      </div>
+    </div>
+
+    <div
+      class="modal fade"
+      id="cancelModal"
+      tabindex="-1"
+      aria-labelledby="cancelTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" data-cancel-form novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title" id="cancelTitle">Cancel this booking?</h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div
+              class="d-grid gap-2 mb-3"
+              data-policy
+              style="grid-template-columns: repeat(3, 1fr)"
+            ></div>
+            <p data-refund-text></p>
+            <label class="form-label" for="cancelReason"
+              >Why are you cancelling?</label
+            >
+            <textarea
+              class="form-control"
+              id="cancelReason"
+              rows="3"
+              required
+              minlength="5"
+              maxlength="200"
+              placeholder="The wedding has been postponed"
+            ></textarea>
+            <div class="invalid-feedback">
+              Tell us in a few words (at least 5 letters).
+            </div>
+          </div>
+          <div class="modal-footer border-0">
+            <button type="button" class="btn btn-line" data-bs-dismiss="modal">
+              Keep my booking</button
+            ><button class="btn btn-maroon" type="submit">
+              Cancel booking
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Change the date or time -->
+    <div
+      class="modal fade"
+      id="rescheduleModal"
+      tabindex="-1"
+      aria-labelledby="rsTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" data-reschedule-form novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title" id="rsTitle">Change the date</h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p class="muted" data-rs-current></p>
+            <div class="row g-3">
+              <div class="col-sm-7">
+                <label class="form-label" for="rsDate">New date</label>
+                <input
+                  class="form-control"
+                  type="date"
+                  id="rsDate"
+                  required
+                  data-min-date
+                />
+                <div class="invalid-feedback">
+                  Pick a free date at least 3 days from today.
+                </div>
+              </div>
+              <div class="col-sm-5">
+                <span class="form-label d-block">Time</span>
+                <div class="d-flex gap-2">
+                  <input
+                    class="btn-check"
+                    type="radio"
+                    name="rsSlot"
+                    id="rs-lunch"
+                    value="lunch"
+                  /><label
+                    class="chip flex-fill justify-content-center"
+                    for="rs-lunch"
+                    >Lunch</label
+                  >
+                  <input
+                    class="btn-check"
+                    type="radio"
+                    name="rsSlot"
+                    id="rs-dinner"
+                    value="dinner"
+                  /><label
+                    class="chip flex-fill justify-content-center"
+                    for="rs-dinner"
+                    >Dinner</label
+                  >
+                </div>
+              </div>
+            </div>
+            <div
+              class="availability"
+              data-rs-availability
+              aria-live="polite"
+            ></div>
+            <p class="small muted mt-3 mb-0" data-rs-price></p>
+          </div>
+          <div class="modal-footer border-0">
+            <button type="button" class="btn btn-line" data-bs-dismiss="modal">
+              Keep the current date</button
+            ><button class="btn btn-maroon" type="submit">Move my event</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Edit guests, setup, catering, extras and notes -->
+    <div
+      class="modal fade"
+      id="editModal"
+      tabindex="-1"
+      aria-labelledby="edTitle"
+      aria-hidden="true"
+    >
+      <div
+        class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable"
+      >
+        <form class="modal-content" data-edit-form novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title" id="edTitle">Edit booking details</h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-8">
+                <label class="form-label" for="edTitleIn">Event name</label>
+                <input
+                  class="form-control"
+                  id="edTitleIn"
+                  required
+                  minlength="3"
+                  maxlength="80"
+                />
+                <div class="invalid-feedback">At least 3 letters.</div>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="edGuests">Guests</label>
+                <input
+                  class="form-control"
+                  type="number"
+                  id="edGuests"
+                  required
+                />
+                <div class="invalid-feedback" data-ed-guest-msg></div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="edSetup">Setup</label>
+                <select class="form-select" id="edSetup"></select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="edMenu">Catering</label>
+                <select class="form-select" id="edMenu"></select>
+              </div>
+              <div class="col-12">
+                <span class="form-label d-block">Extras</span>
+                <div class="d-flex flex-wrap gap-2" data-ed-services></div>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="edNotes"
+                  >Notes for the venue</label
+                >
+                <textarea
+                  class="form-control"
+                  id="edNotes"
+                  rows="2"
+                  maxlength="300"
+                ></textarea>
+              </div>
+            </div>
+            <div
+              class="change-box mt-4"
+              data-ed-change
+              aria-live="polite"
+            ></div>
+          </div>
+          <div class="modal-footer border-0">
+            <button type="button" class="btn btn-line" data-bs-dismiss="modal">
+              Discard changes</button
+            ><button class="btn btn-maroon" type="submit">Save changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer class="site-footer no-print">
+      <svg
+        class="footer-mandala"
+        viewBox="0 0 100 100"
+        fill="none"
+        stroke="currentColor"
+        stroke-width=".5"
+        aria-hidden="true"
+      >
+        <circle cx="50" cy="50" r="48" />
+        <circle cx="50" cy="50" r="38" />
+        <circle cx="50" cy="50" r="26" />
+        <circle cx="50" cy="50" r="10" />
+        <path
+          d="M50 2C60 18 60 30 50 40C40 30 40 18 50 2ZM50 98C60 82 60 70 50 60C40 70 40 82 50 98ZM2 50C18 40 30 40 40 50C30 60 18 60 2 50ZM98 50C82 40 70 40 60 50C70 60 82 60 98 50Z"
+        />
+        <path
+          d="M16 16C34 22 40 30 43 43C30 40 22 34 16 16ZM84 84C66 78 60 70 57 57C70 60 78 66 84 84ZM84 16C78 34 70 40 57 43C60 30 66 22 84 16ZM16 84C22 66 30 60 43 57C40 70 34 78 16 84Z"
+        />
+      </svg>
+      <div class="container position-relative">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <a class="brand mb-3" href="index.html"
+              ><svg class="brand-mark" viewBox="0 0 34 38" aria-hidden="true">
+                <path
+                  d="M3 37V15C3 9 9 6 17 2C25 6 31 9 31 15V37"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                />
+                <path
+                  d="M8 37V17C8 13 12 11 17 8C22 11 26 13 26 17V37"
+                  fill="none"
+                  stroke="#C59A43"
+                  stroke-width="1.6"
+                />
+                <circle cx="17" cy="22" r="3" fill="#C59A43" />
+                <path
+                  d="M1 37H33"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                /></svg
+              ><span class="brand-word">Jashn</span></a
+            >
+            <p>
+              Venues, decor and planning for mehndi, barat, walima, nikah,
+              birthdays and every celebration in between.
+            </p>
+          </div>
+          <div class="col-6 col-lg-2">
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="venues.html">All venues</a></li>
+              <li><a href="index.html#events">Celebrations</a></li>
+              <li><a href="index.html#gallery">Gallery</a></li>
+              <li><a href="index.html#how">How booking works</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-lg-2">
+            <h4>Your account</h4>
+            <ul>
+              <li><a href="dashboard.html">My events</a></li>
+              <li><a href="profile.html">Profile and card</a></li>
+              <li><a href="login.html">Log in</a></li>
+              <li><a href="register.html">Create account</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-4">
+            <h4>Visit us</h4>
+            <p class="mb-1">Jashn Events, Saddar, Rawalpindi</p>
+            <p class="mb-1"><a href="tel:+92510000000">051 000 0000</a></p>
+            <p><a href="mailto:hello@jashn.pk">hello@jashn.pk</a></p>
+          </div>
+        </div>
+        <div
+          class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2"
+        >
+          <span>© <span data-year></span> Jashn. A student project.</span>
+          <span
+            >Payments on this site are a demo. No real money is charged.</span
+          >
+        </div>
+      </div>
+    </footer>
+    <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/data.js?v=6"></script>
+    <script src="assets/js/offers.js?v=1"></script>
+    <script src="bridge.js?v=2"></script>
+    <script src="assets/js/app.js?v=4"></script>
+    <script src="assets/js/dashboard.js?v=7"></script>
+  </body>
+</html>

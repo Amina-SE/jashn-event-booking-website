@@ -1,0 +1,8 @@
+# Always check with the server for a newer copy of pages, scripts and styles.
+# "no-cache" does not stop caching: the browser still keeps a copy, but asks first,
+# and the server answers "not changed" (304) when nothing is new, so it stays fast.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(html|php|js|css)$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+</IfModule>

@@ -1,0 +1,11 @@
+# Local database configuration
+api/config.php
+
+# Local environment files
+.env
+.env.*
+
+# Dependencies and generated files
+node_modules/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Jashn: book venues and plan Pakistani weddings, mehndi, birthdays and more."
+    />
+    <title>Venue | Jashn</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 38'%3E%3Cpath d='M3 37V15C3 9 9 6 17 2C25 6 31 9 31 15V37Z' fill='%237A1533'/%3E%3Ccircle cx='17' cy='22' r='4' fill='%23C59A43'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/base.css?v=5" />
+    <link rel="stylesheet" href="assets/css/components.css?v=5" />
+    <link rel="stylesheet" href="assets/css/pages.css?v=10" />
+  </head>
+
+  <body class="">
+    <header class="site-nav no-print">
+      <nav class="navbar navbar-expand-lg">
+        <div class="container">
+          <a class="brand" href="index.html" aria-label="Jashn home"
+            ><svg class="brand-mark" viewBox="0 0 34 38" aria-hidden="true">
+              <path
+                d="M3 37V15C3 9 9 6 17 2C25 6 31 9 31 15V37"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+              />
+              <path
+                d="M8 37V17C8 13 12 11 17 8C22 11 26 13 26 17V37"
+                fill="none"
+                stroke="#C59A43"
+                stroke-width="1.6"
+              />
+              <circle cx="17" cy="22" r="3" fill="#C59A43" />
+              <path
+                d="M1 37H33"
+                stroke="currentColor"
+                stroke-width="2.2"
+              /></svg
+            ><span class="brand-word">Jashn</span></a
+          >
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNav"
+            aria-controls="mainNav"
+            aria-expanded="false"
+            aria-label="Open menu"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html" data-nav="home">Home</a>
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link active"
+                  href="venues.html"
+                  data-nav="venues"
+                  aria-current="page"
+                  >Venues</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="index.html#events" data-nav="events"
+                  >Celebrations</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="index.html#gallery" data-nav="gallery"
+                  >Gallery</a
+                >
+              </li>
+              <li class="nav-item" data-auth="in" hidden>
+                <a class="nav-link" href="dashboard.html">My events</a>
+              </li>
+              <li class="nav-item dropdown ms-lg-2" data-auth="in" hidden>
+                <a
+                  class="user-pill dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  <span class="avatar" data-user-initial>A</span
+                  ><span data-user-name>You</span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li>
+                    <a class="dropdown-item" href="dashboard.html">My events</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="profile.html"
+                      >Profile and card</a
+                    >
+                  </li>
+                  <li>
+                    <hr class="dropdown-divider" />
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="#" data-logout>Log out</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item ms-lg-2" data-auth="out">
+                <a class="nav-link" href="login.html">Log in</a>
+              </li>
+              <li class="nav-item ms-lg-1" data-auth="out">
+                <a class="btn btn-gold btn-sm" href="register.html"
+                  >Create account</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="page-top">
+      <section class="section pt-4 pb-5">
+        <div class="container">
+          <p class="crumbs muted mb-3">
+            <a href="index.html">Home</a> / <a href="venues.html">Venues</a> /
+            <span data-v="name">Venue</span>
+          </p>
+          <div class="venue-hero">
+            <!-- Setup viewer -->
+            <div data-reveal="zoom">
+              <div class="viewer" data-viewer>
+                <span class="viewer-count" data-viewer-count>1 / 1</span>
+                <div class="viewer-caption">
+                  <span class="small opacity-75">Setup</span
+                  ><strong data-setup-name>Setup</strong
+                  ><span data-setup-desc></span>
+                </div>
+              </div>
+              <div
+                class="thumbs"
+                data-thumbs
+                role="tablist"
+                aria-label="Setups"
+              ></div>
+            </div>
+
+            <div data-reveal="right">
+              <span class="tag-gold" data-v="kind">Venue</span>
+              <h1 class="mt-2 mb-1" data-v="name">Venue</h1>
+              <p class="mb-2">
+                <span class="rating" data-v="rating"></span>
+                <span class="muted" data-v="reviews"></span>
+              </p>
+              <p class="muted mb-3" data-v="area"></p>
+              <p
+                class="serif-italic fs-4 text-maroon"
+                style="color: var(--maroon)"
+                data-v="tagline"
+              ></p>
+              <div class="venue-facts">
+                <div><span>Guests</span><strong data-v="guests"></strong></div>
+                <div>
+                  <span>Mon to Thu</span><strong data-v="weekday"></strong>
+                </div>
+                <div>
+                  <span>Fri to Sun</span><strong data-v="weekend"></strong>
+                </div>
+              </div>
+              <p class="small fw-bold mb-2">
+                Hosts
+                <span class="muted fw-normal">· pick your celebration</span>
+              </p>
+              <div class="d-flex flex-wrap gap-2 mb-4" data-v="events"></div>
+              <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-maroon btn-lg" href="#dates"
+                  >Check free dates</a
+                >
+                <button
+                  class="btn btn-line btn-lg"
+                  type="button"
+                  data-bs-toggle="modal"
+                  data-bs-target="#visitModal"
+                >
+                  Book a viewing
+                </button>
+              </div>
+              <p class="small muted mt-3 mb-0">
+                Setup prices are added to the venue price. Fridays to Sundays
+                cost a little more.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section bg-pearl" id="dates">
+        <div class="container">
+          <div class="row g-4 g-lg-5">
+            <div class="col-lg-5" data-reveal="left">
+              <div class="heading left mb-4">
+                <span class="script">About the venue</span>
+                <h2>The details</h2>
+                <svg class="ornament" viewBox="0 0 150 18" aria-hidden="true">
+                  <path
+                    d="M0 9H55M95 9H150"
+                    stroke="currentColor"
+                    stroke-width="1"
+                  />
+                  <path
+                    d="M75 2L82 9L75 16L68 9Z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.2"
+                  />
+                  <circle cx="75" cy="9" r="2" fill="currentColor" />
+                  <circle cx="61" cy="9" r="1.6" fill="currentColor" />
+                  <circle cx="89" cy="9" r="1.6" fill="currentColor" />
+                </svg>
+              </div>
+              <p data-v="description"></p>
+              <h3 class="h5 mt-4 mb-3">Included with every booking</h3>
+              <ul class="feature-list" data-v="features"></ul>
+            </div>
+            <div class="col-lg-7" data-reveal="right">
+              <div class="panel">
+                <div class="calendar" data-calendar></div>
+                <div data-day-panel></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="heading" data-reveal>
+            <span class="script">Guests say</span>
+            <h2>Reviews</h2>
+            <svg class="ornament" viewBox="0 0 150 18" aria-hidden="true">
+              <path
+                d="M0 9H55M95 9H150"
+                stroke="currentColor"
+                stroke-width="1"
+              />
+              <path
+                d="M75 2L82 9L75 16L68 9Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.2"
+              />
+              <circle cx="75" cy="9" r="2" fill="currentColor" />
+              <circle cx="61" cy="9" r="1.6" fill="currentColor" />
+              <circle cx="89" cy="9" r="1.6" fill="currentColor" />
+            </svg>
+          </div>
+          <div class="row g-4" data-reviews></div>
+        </div>
+      </section>
+
+      <section class="section bg-blush">
+        <div class="container">
+          <div
+            class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4"
+          >
+            <div class="heading left mb-0" data-reveal>
+              <span class="script">You may also like</span>
+              <h2>Other venues</h2>
+            </div>
+            <div class="d-flex gap-2">
+              <button
+                class="hs-btn"
+                type="button"
+                data-hs-prev="#similar"
+                aria-label="Previous venues"
+              >
+                ‹</button
+              ><button
+                class="hs-btn"
+                type="button"
+                data-hs-next="#similar"
+                aria-label="More venues"
+              >
+                ›
+              </button>
+            </div>
+          </div>
+          <div class="hscroll" id="similar" data-similar data-hscroll></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Book a viewing -->
+    <div
+      class="modal fade"
+      id="visitModal"
+      tabindex="-1"
+      aria-labelledby="visitTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" data-visit-form novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title" id="visitTitle">Book a viewing</h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p class="muted">
+              See <span data-v="name">the venue</span> in person before you
+              book. It's free.
+            </p>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label class="form-label" for="vName">Your name</label
+                ><input
+                  class="form-control"
+                  id="vName"
+                  required
+                  minlength="3"
+                />
+                <div class="invalid-feedback">Enter your name.</div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="vPhone">Mobile</label
+                ><input
+                  class="form-control"
+                  id="vPhone"
+                  required
+                  pattern="03[0-9]{9}"
+                  placeholder="03001234567"
+                />
+                <div class="invalid-feedback">Like 03001234567.</div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="vDate">Day</label
+                ><input
+                  class="form-control"
+                  type="date"
+                  id="vDate"
+                  required
+                  data-visit-date
+                />
+                <div class="invalid-feedback">Pick a day.</div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="vTime">Time</label>
+                <select class="form-select" id="vTime">
+                  <option>Morning, 10 to 12</option>
+                  <option>Afternoon, 2 to 4</option>
+                  <option selected>Evening, 5 to 7</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer border-0">
+            <button class="btn btn-maroon w-100" type="submit">
+              Request a viewing
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer class="site-footer no-print">
+      <svg
+        class="footer-mandala"
+        viewBox="0 0 100 100"
+        fill="none"
+        stroke="currentColor"
+        stroke-width=".5"
+        aria-hidden="true"
+      >
+        <circle cx="50" cy="50" r="48" />
+        <circle cx="50" cy="50" r="38" />
+        <circle cx="50" cy="50" r="26" />
+        <circle cx="50" cy="50" r="10" />
+        <path
+          d="M50 2C60 18 60 30 50 40C40 30 40 18 50 2ZM50 98C60 82 60 70 50 60C40 70 40 82 50 98ZM2 50C18 40 30 40 40 50C30 60 18 60 2 50ZM98 50C82 40 70 40 60 50C70 60 82 60 98 50Z"
+        />
+        <path
+          d="M16 16C34 22 40 30 43 43C30 40 22 34 16 16ZM84 84C66 78 60 70 57 57C70 60 78 66 84 84ZM84 16C78 34 70 40 57 43C60 30 66 22 84 16ZM16 84C22 66 30 60 43 57C40 70 34 78 16 84Z"
+        />
+      </svg>
+      <div class="container position-relative">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <a class="brand mb-3" href="index.html"
+              ><svg class="brand-mark" viewBox="0 0 34 38" aria-hidden="true">
+                <path
+                  d="M3 37V15C3 9 9 6 17 2C25 6 31 9 31 15V37"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                />
+                <path
+                  d="M8 37V17C8 13 12 11 17 8C22 11 26 13 26 17V37"
+                  fill="none"
+                  stroke="#C59A43"
+                  stroke-width="1.6"
+                />
+                <circle cx="17" cy="22" r="3" fill="#C59A43" />
+                <path
+                  d="M1 37H33"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                /></svg
+              ><span class="brand-word">Jashn</span></a
+            >
+            <p>
+              Venues, decor and planning for mehndi, barat, walima, nikah,
+              birthdays and every celebration in between.
+            </p>
+          </div>
+          <div class="col-6 col-lg-2">
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="venues.html">All venues</a></li>
+              <li><a href="index.html#events">Celebrations</a></li>
+              <li><a href="index.html#gallery">Gallery</a></li>
+              <li><a href="index.html#how">How booking works</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-lg-2">
+            <h4>Your account</h4>
+            <ul>
+              <li><a href="dashboard.html">My events</a></li>
+              <li><a href="profile.html">Profile and card</a></li>
+              <li><a href="login.html">Log in</a></li>
+              <li><a href="register.html">Create account</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-4">
+            <h4>Visit us</h4>
+            <p class="mb-1">Jashn Events, Saddar, Rawalpindi</p>
+            <p class="mb-1"><a href="tel:+92510000000">051 000 0000</a></p>
+            <p><a href="mailto:hello@jashn.pk">hello@jashn.pk</a></p>
+          </div>
+        </div>
+        <div
+          class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2"
+        >
+          <span>© <span data-year></span> Jashn. A student project.</span>
+          <span
+            >Payments on this site are a demo. No real money is charged.</span
+          >
+        </div>
+      </div>
+    </footer>
+    <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/data.js?v=6"></script>
+    <script src="bridge.js?v=2"></script>
+    <script src="assets/js/app.js?v=5"></script>
+    <script src="assets/js/calendar.js?v=4"></script>
+    <script src="assets/js/venue.js?v=5"></script>
+  </body>
+</html>

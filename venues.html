@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Jashn: book venues and plan Pakistani weddings, mehndi, birthdays and more."
+    />
+    <title>Venues | Jashn</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 38'%3E%3Cpath d='M3 37V15C3 9 9 6 17 2C25 6 31 9 31 15V37Z' fill='%237A1533'/%3E%3Ccircle cx='17' cy='22' r='4' fill='%23C59A43'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/base.css?v=5" />
+    <link rel="stylesheet" href="assets/css/components.css?v=5" />
+    <link rel="stylesheet" href="assets/css/pages.css?v=10" />
+  </head>
+
+  <body class="has-hero">
+    <header class="site-nav no-print">
+      <nav class="navbar navbar-expand-lg">
+        <div class="container">
+          <a class="brand" href="index.html" aria-label="Jashn home"
+            ><svg class="brand-mark" viewBox="0 0 34 38" aria-hidden="true">
+              <path
+                d="M3 37V15C3 9 9 6 17 2C25 6 31 9 31 15V37"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+              />
+              <path
+                d="M8 37V17C8 13 12 11 17 8C22 11 26 13 26 17V37"
+                fill="none"
+                stroke="#C59A43"
+                stroke-width="1.6"
+              />
+              <circle cx="17" cy="22" r="3" fill="#C59A43" />
+              <path
+                d="M1 37H33"
+                stroke="currentColor"
+                stroke-width="2.2"
+              /></svg
+            ><span class="brand-word">Jashn</span></a
+          >
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNav"
+            aria-controls="mainNav"
+            aria-expanded="false"
+            aria-label="Open menu"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html" data-nav="home">Home</a>
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link active"
+                  href="venues.html"
+                  data-nav="venues"
+                  aria-current="page"
+                  >Venues</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="index.html#events" data-nav="events"
+                  >Celebrations</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="index.html#gallery" data-nav="gallery"
+                  >Gallery</a
+                >
+              </li>
+              <li class="nav-item" data-auth="in" hidden>
+                <a class="nav-link" href="dashboard.html">My events</a>
+              </li>
+              <li class="nav-item dropdown ms-lg-2" data-auth="in" hidden>
+                <a
+                  class="user-pill dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  <span class="avatar" data-user-initial>A</span
+                  ><span data-user-name>You</span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li>
+                    <a class="dropdown-item" href="dashboard.html">My events</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="profile.html"
+                      >Profile and card</a
+                    >
+                  </li>
+                  <li>
+                    <hr class="dropdown-divider" />
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="#" data-logout>Log out</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item ms-lg-2" data-auth="out">
+                <a class="nav-link" href="login.html">Log in</a>
+              </li>
+              <li class="nav-item ms-lg-1" data-auth="out">
+                <a class="btn btn-gold btn-sm" href="register.html"
+                  >Create account</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <section class="banner">
+      <img src="assets/img/venues/glasshouse-1.jpg" alt="" />
+      <div class="container">
+        <p class="crumbs mb-2"><a href="index.html">Home</a> / Venues</p>
+        <span class="script">Find your place</span>
+        <h1 class="mb-0">Venues for every celebration</h1>
+      </div>
+    </section>
+
+    <section class="section pt-0">
+      <div class="container">
+        <form class="filter-bar" data-filters>
+          <div>
+            <label class="form-label" for="f-event">Celebration</label>
+            <select class="form-select" id="f-event" name="event">
+              <option value="">Any</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="f-guests">Guests</label>
+            <input
+              class="form-control"
+              type="number"
+              id="f-guests"
+              name="guests"
+              min="1"
+              max="2000"
+              placeholder="250"
+            />
+          </div>
+          <div>
+            <label class="form-label" for="f-date">Date</label>
+            <input
+              class="form-control"
+              type="date"
+              id="f-date"
+              name="date"
+              data-min-date
+            />
+          </div>
+          <div>
+            <label class="form-label" for="f-sort">Sort by</label>
+            <select class="form-select" id="f-sort" name="sort">
+              <option value="rating">Highest rated</option>
+              <option value="price">Lowest price</option>
+              <option value="capacity">Largest first</option>
+            </select>
+          </div>
+          <button class="btn btn-line" type="reset">Clear</button>
+        </form>
+
+        <div
+          class="d-flex flex-wrap gap-2 mt-4 mb-4"
+          data-kind-chips
+          role="group"
+          aria-label="Venue type"
+        ></div>
+        <p class="muted mb-4" data-result-count aria-live="polite"></p>
+        <div class="result-grid" data-results></div>
+        <div class="empty mt-3" data-empty hidden>
+          <span class="script">Oh no</span>
+          <h3>No venue fits all of that</h3>
+          <p class="muted">
+            Try fewer guests, another date or a different celebration. Our
+            largest venue takes 800 guests.
+          </p>
+          <button class="btn btn-maroon" type="button" data-clear>
+            Show every venue
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer no-print">
+      <svg
+        class="footer-mandala"
+        viewBox="0 0 100 100"
+        fill="none"
+        stroke="currentColor"
+        stroke-width=".5"
+        aria-hidden="true"
+      >
+        <circle cx="50" cy="50" r="48" />
+        <circle cx="50" cy="50" r="38" />
+        <circle cx="50" cy="50" r="26" />
+        <circle cx="50" cy="50" r="10" />
+        <path
+          d="M50 2C60 18 60 30 50 40C40 30 40 18 50 2ZM50 98C60 82 60 70 50 60C40 70 40 82 50 98ZM2 50C18 40 30 40 40 50C30 60 18 60 2 50ZM98 50C82 40 70 40 60 50C70 60 82 60 98 50Z"
+        />
+        <path
+          d="M16 16C34 22 40 30 43 43C30 40 22 34 16 16ZM84 84C66 78 60 70 57 57C70 60 78 66 84 84ZM84 16C78 34 70 40 57 43C60 30 66 22 84 16ZM16 84C22 66 30 60 43 57C40 70 34 78 16 84Z"
+        />
+      </svg>
+      <div class="container position-relative">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <a class="brand mb-3" href="index.html"
+              ><svg class="brand-mark" viewBox="0 0 34 38" aria-hidden="true">
+                <path
+                  d="M3 37V15C3 9 9 6 17 2C25 6 31 9 31 15V37"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                />
+                <path
+                  d="M8 37V17C8 13 12 11 17 8C22 11 26 13 26 17V37"
+                  fill="none"
+                  stroke="#C59A43"
+                  stroke-width="1.6"
+                />
+                <circle cx="17" cy="22" r="3" fill="#C59A43" />
+                <path
+                  d="M1 37H33"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                /></svg
+              ><span class="brand-word">Jashn</span></a
+            >
+            <p>
+              Venues, decor and planning for mehndi, barat, walima, nikah,
+              birthdays and every celebration in between.
+            </p>
+          </div>
+          <div class="col-6 col-lg-2">
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="venues.html">All venues</a></li>
+              <li><a href="index.html#events">Celebrations</a></li>
+              <li><a href="index.html#gallery">Gallery</a></li>
+              <li><a href="index.html#how">How booking works</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-lg-2">
+            <h4>Your account</h4>
+            <ul>
+              <li><a href="dashboard.html">My events</a></li>
+              <li><a href="profile.html">Profile and card</a></li>
+              <li><a href="login.html">Log in</a></li>
+              <li><a href="register.html">Create account</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-4">
+            <h4>Visit us</h4>
+            <p class="mb-1">Jashn Events, Saddar, Rawalpindi</p>
+            <p class="mb-1"><a href="tel:+92510000000">051 000 0000</a></p>
+            <p><a href="mailto:hello@jashn.pk">hello@jashn.pk</a></p>
+          </div>
+        </div>
+        <div
+          class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2"
+        >
+          <span>© <span data-year></span> Jashn. A student project.</span>
+          <span
+            >Payments on this site are a demo. No real money is charged.</span
+          >
+        </div>
+      </div>
+    </footer>
+    <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/data.js?v=6"></script>
+    <script src="bridge.js?v=2"></script>
+    <script src="assets/js/app.js?v=5"></script>
+    <script src="assets/js/venues.js?v=5"></script>
+  </body>
+</html>

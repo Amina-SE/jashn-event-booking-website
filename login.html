@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Jashn: book venues and plan Pakistani weddings, mehndi, birthdays and more."
+    />
+    <title>Log in | Jashn</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 38'%3E%3Cpath d='M3 37V15C3 9 9 6 17 2C25 6 31 9 31 15V37Z' fill='%237A1533'/%3E%3Ccircle cx='17' cy='22' r='4' fill='%23C59A43'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/base.css?v=5" />
+    <link rel="stylesheet" href="assets/css/components.css?v=5" />
+    <link rel="stylesheet" href="assets/css/pages.css?v=5" />
+  </head>
+
+  <body class="">
+    <main class="auth">
+      <div class="auth-art">
+        <img src="assets/img/auth/aisle.jpg" alt="" />
+        <a class="brand" href="index.html"
+          ><svg class="brand-mark" viewBox="0 0 34 38" aria-hidden="true">
+            <path
+              d="M3 37V15C3 9 9 6 17 2C25 6 31 9 31 15V37"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+            />
+            <path
+              d="M8 37V17C8 13 12 11 17 8C22 11 26 13 26 17V37"
+              fill="none"
+              stroke="#C59A43"
+              stroke-width="1.6"
+            />
+            <circle cx="17" cy="22" r="3" fill="#C59A43" />
+            <path d="M1 37H33" stroke="currentColor" stroke-width="2.2" /></svg
+          ><span class="brand-word">Jashn</span></a
+        >
+        <div class="art-copy" data-reveal>
+          <span class="script">Welcome back</span>
+          <p class="fs-5 mb-0">
+            Your bookings, guest lists and checklists are waiting.
+          </p>
+        </div>
+      </div>
+      <div class="auth-form">
+        <div class="inner" data-reveal>
+          <h1 class="mb-1" style="font-size: 3rem">Log in</h1>
+          <p class="muted mb-4">
+            New to Jashn? <a href="register.html">Create an account</a>
+          </p>
+          <div class="alert alert-danger" data-login-error hidden></div>
+          <form data-login novalidate>
+            <label class="form-label" for="email">Email</label>
+            <input
+              class="form-control"
+              type="email"
+              id="email"
+              required
+              autocomplete="email"
+              placeholder="you@example.com"
+            />
+            <div class="invalid-feedback">
+              Enter the email you signed up with.
+            </div>
+
+            <label class="form-label mt-3" for="password">Password</label>
+            <input
+              class="form-control"
+              type="password"
+              id="password"
+              required
+              minlength="8"
+              autocomplete="current-password"
+            />
+            <div class="invalid-feedback">
+              Enter your password (at least 8 characters).
+            </div>
+            <button class="btn btn-maroon btn-lg w-100 mt-4" type="submit">
+              Log in
+            </button>
+          </form>
+          <div class="or-line"><span>or continue with</span></div>
+          <div class="social-row">
+            <a class="btn social-btn" href="https://accounts.google.com">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path
+                  fill="#FFC107"
+                  d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"
+                />
+                <path
+                  fill="#FF3D00"
+                  d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"
+                />
+                <path
+                  fill="#4CAF50"
+                  d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"
+                />
+                <path
+                  fill="#1976D2"
+                  d="M43.6 20.5H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"
+                />
+              </svg>
+              Google
+            </a>
+            <a class="btn social-btn" href="https://www.facebook.com/login">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="20" fill="#1877F2" />
+                <path
+                  fill="#fff"
+                  d="M26.6 38V26.9h3.7l.6-4.3h-4.3v-2.8c0-1.2.4-2.1 2.1-2.1h2.3v-3.8c-.4-.1-1.8-.2-3.3-.2-3.3 0-5.5 2-5.5 5.6v3.2h-3.7v4.3h3.7V38h4.4z"
+                />
+              </svg>
+              Facebook
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/data.js?v=2"></script>
+    <script src="bridge.js?v=2"></script>
+    <script src="assets/js/app.js?v=4"></script>
+    <script src="assets/js/auth.js?v=2"></script>
+  </body>
+</html>
